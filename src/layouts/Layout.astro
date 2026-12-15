@@ -158,6 +158,9 @@ const jsonld = {
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
       !(function (f, n) {
         n = f.fbq = function () {
           n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
@@ -179,6 +182,10 @@ const jsonld = {
           g.async = true;
           g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MP7LW64V';
           document.head.appendChild(g);
+          var g2 = document.createElement('script');
+          g2.async = true;
+          g2.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-N5WMDXNP';
+          document.head.appendChild(g2);
           var p = document.createElement('script');
           p.async = true;
           p.src = 'https://connect.facebook.net/en_US/fbevents.js';
@@ -202,6 +209,13 @@ const jsonld = {
     <noscript>
       <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-MP7LW64V"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-N5WMDXNP"
         height="0"
         width="0"
         style="display:none;visibility:hidden"></iframe>
