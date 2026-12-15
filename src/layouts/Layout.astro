@@ -154,7 +154,7 @@ const jsonld = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 
-    <!-- GTM: carregam após o load (ou na 1ª interação) para não competir com o LCP/TBT -->
+    <!-- GTM: carrega após o load (ou na 1ª interação) para não competir com o LCP/TBT -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
@@ -168,12 +168,8 @@ const jsonld = {
           started = true;
           var g = document.createElement('script');
           g.async = true;
-          g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MP7LW64V';
+          g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-N5WMDXNP';
           document.head.appendChild(g);
-          var g2 = document.createElement('script');
-          g2.async = true;
-          g2.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-N5WMDXNP';
-          document.head.appendChild(g2);
         }
         ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) {
           window.addEventListener(e, load, { once: true, passive: true });
@@ -187,13 +183,6 @@ const jsonld = {
   </head>
   <body class={`${isHome ? 'home ' : ''}wp-singular page-template-default page page-id-${pageId} wp-custom-logo wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-theme-child-master hello-elementor-default elementor-default elementor-kit-11 elementor-page elementor-page-${pageId}`}>
     <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-MP7LW64V"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"></iframe>
-    </noscript>
     <noscript>
       <iframe
         src="https://www.googletagmanager.com/ns.html?id=GTM-N5WMDXNP"
