@@ -154,25 +154,13 @@ const jsonld = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 
-    <!-- GTM e Meta Pixel: carregam após o load (ou na 1ª interação) para não competir com o LCP/TBT -->
+    <!-- GTM: carregam após o load (ou na 1ª interação) para não competir com o LCP/TBT -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       function gtag() {
         window.dataLayer.push(arguments);
       }
-      !(function (f, n) {
-        n = f.fbq = function () {
-          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = !0;
-        n.version = '2.0';
-        n.queue = [];
-      })(window);
-      fbq('init', '1617279699509270');
-      fbq('track', 'PageView');
       (function () {
         var started = false;
         function load() {
@@ -186,10 +174,6 @@ const jsonld = {
           g2.async = true;
           g2.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-N5WMDXNP';
           document.head.appendChild(g2);
-          var p = document.createElement('script');
-          p.async = true;
-          p.src = 'https://connect.facebook.net/en_US/fbevents.js';
-          document.head.appendChild(p);
         }
         ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) {
           window.addEventListener(e, load, { once: true, passive: true });
@@ -199,10 +183,7 @@ const jsonld = {
         });
       })();
     </script>
-    <noscript>
-      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1617279699509270&ev=PageView&noscript=1" alt="" />
-    </noscript>
-    <!-- End GTM / Meta Pixel -->
+    <!-- End GTM -->
   </head>
   <body class={`${isHome ? 'home ' : ''}wp-singular page-template-default page page-id-${pageId} wp-custom-logo wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-theme-child-master hello-elementor-default elementor-default elementor-kit-11 elementor-page elementor-page-${pageId}`}>
     <!-- Google Tag Manager (noscript) -->
