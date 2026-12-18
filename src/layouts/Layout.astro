@@ -45,7 +45,7 @@ interface Props {
 
 const {
   title = 'Home - Cure Clínica - Tricologia',
-  description = 'Tratamentos avançados para saúde capilar e autoestima Atendimento personalizado para cada paciente Falar via Whatsapp tratamentos No que podemos lhe ajudar Alopecias Cicatriciais Saiba mais… Eflúvio Telógeno Saiba mais… Alopecias Androgenetica Saiba mais… Queda de Cabelo Saiba mais… Crescimento de Sobrancelhas e Barba Saiba mais… Intradermoterapia sem Dor Saiba mais… Pré e Pós-Transplante Capilar Saiba […]',
+  description = 'Tratamentos avançados para saúde capilar e autoestima Atendimento personalizado para cada paciente Falar via Whatsapp tratamentos No que podemos lhe ajudar Alopecias Cicatriciais Saiba mais… Eflúvio Telógeno Saiba mais… Alopecia Androgenética Saiba mais… Queda de Cabelo Saiba mais… Crescimento de Sobrancelhas e Barba Saiba mais… Intradermoterapia sem Agulhas Saiba mais… Pré e Pós-Transplante Capilar Saiba […]',
   pageId = 36,
   isHome = true,
   pageName = '',
@@ -129,6 +129,7 @@ const jsonld = {
     />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="google-site-verification" content="LXSqoWMu_F-pHJnvrZOkj3u_92jNpCU_XSS0pzku2qE" />
     <link rel="canonical" href={canonical} />
 
     <meta property="og:locale" content="pt_BR" />
@@ -147,8 +148,8 @@ const jsonld = {
     <meta name="twitter:image" content={ogImage} />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 
-    <link rel="icon" href={'/uploads/favicon-150x150.webp'} sizes="32x32" />
-    <link rel="icon" href={'/uploads/favicon-300x300.webp'} sizes="192x192" />
+    <link rel="icon" href={'/uploads/favicon-150x150.webp'} sizes="150x150" />
+    <link rel="icon" href={'/uploads/favicon-300x300.webp'} sizes="300x300" />
     <link rel="apple-touch-icon" href={'/uploads/favicon-300x300.webp'} />
     <meta name="msapplication-TileImage" content={'/uploads/favicon-300x300.webp'} />
 

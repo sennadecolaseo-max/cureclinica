@@ -128,3 +128,12 @@
 .elementor-239 .elementor-element-19e4eaf{--video-aspect-ratio:0.5625;}
 .elementor-239 .elementor-element-0c13d50{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--justify-content:center;--width:50%;}
 .elementor-239 .elementor-element-879298c{--video-aspect-ratio:0.5625;}
+
+/* PR 1: CTAs de WhatsApp ao fim de cada tratamento e bloco final */
+.pr1-cta{margin-top:24px}
+.pr1-cta .elementor-button{font-family:"Roboto",Sans-serif;font-weight:500;font-size:16px;background-color:#0072B3;border-radius:10px}
+.pr1-cta--center{text-align:center}
+.pr1-cta--secondary .elementor-button{background-color:transparent;color:#004B76;border:2px solid #004B76}
+.pr1-cta--secondary .elementor-button:hover,.pr1-cta--secondary .elementor-button:focus{background-color:#004B76;color:#fff}
+.pr1-cta-final{text-align:center;margin-top:40px}
+.pr1-cta-final .elementor-heading-title{font-family:"Roboto",Sans-serif;font-weight:600;font-size:22px;line-height:1.3em;color:#004B76}

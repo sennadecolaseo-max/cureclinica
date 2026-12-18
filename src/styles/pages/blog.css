@@ -23,3 +23,15 @@
 @media(max-width:767px){.elementor-321 .elementor-element-6610461{text-align:center;}}
 .elementor-321 .elementor-element-6610461 .elementor-heading-title{font-family:"Roboto", Sans-serif;font-weight:600;line-height:1.2em;color:var(--e-global-color-ae6ee34);}
 .elementor-321 .elementor-element-1ed3eb5{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--width:50%;}
+
+/* PR 1: bloco final com links internos e CTA */
+.pr1-blog-final{--padding-top:50px;--padding-bottom:50px;margin-top:50px}
+.pr1-blog-final .elementor-heading-title{font-family:"Roboto",Sans-serif;font-weight:600;line-height:1.2em;color:var(--e-global-color-ae6ee34);text-align:center}
+.pr1-links{list-style:none;margin:20px 0;padding:0;text-align:center;font-family:"Roboto",Sans-serif;font-size:18px;line-height:2}
+.pr1-links a{color:#0072B3}
+.pr1-cta{margin-top:24px}
+.pr1-cta .elementor-button{font-family:"Roboto",Sans-serif;font-weight:500;font-size:16px;background-color:#0072B3;border-radius:10px}
+.pr1-cta--center{text-align:center}
+.pr1-blog-final .e-con-inner{flex-direction:column;align-items:center}
+.pr1-blog-final .elementor-widget{width:100%}
+.elementor-321 .elementor-widget-text-editor a{color:#0072B3;text-decoration:underline}
