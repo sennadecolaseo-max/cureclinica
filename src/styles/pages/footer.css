@@ -18,3 +18,8 @@
   .elementor-191 .elementor-element-7f411c2 .elementor-widget{margin:0}
   .elementor-191 .elementor-element-7f411c2 .elementor-heading-title{margin:0;text-align:right;font-size:14px;line-height:1.5}
 }
+
+
+/* PR 3: nota do Google no rodapé */
+.pr3-footer-rating{color:inherit;font-weight:600;text-decoration:none}
+.pr3-footer-rating:hover{text-decoration:underline}

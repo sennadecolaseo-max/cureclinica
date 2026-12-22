@@ -18,3 +18,12 @@
   #quem-somos .elementor-element-779e5e3{position:sticky;top:110px;align-self:flex-start}
   #quem-somos .elementor-element-01ebeca video{border-radius:20px;box-shadow:0 12px 32px rgba(0,75,118,.18)}
 }
+
+
+/* PR 3: prova social do Google + credenciais */
+.pr3-google-rating{text-align:center;padding:48px 20px 8px}
+.pr3-google-stars{margin:0;font-size:28px;letter-spacing:4px;color:#f5a623}
+.pr3-google-text{margin:10px auto 6px;font-size:20px;color:var(--e-global-color-ae6ee34,#004B76)}
+.pr3-google-link{margin:0;font-size:16px}
+.pr3-google-link a{color:var(--e-global-color-ae6ee34,#004B76);font-weight:600;text-decoration:underline}
+.elementor-36 .elementor-element-1827bd3 p.pr3-credenciais{margin:14px 0 0;font-size:15px;line-height:1.6;color:#555}
