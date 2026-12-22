@@ -41,6 +41,7 @@ interface Props {
   schemaType?: string;
   noindex?: boolean;
   preloadImage?: string;
+  extraSchemaNodes?: any[];
 }
 
 const {
@@ -52,6 +53,7 @@ const {
   schemaType = 'WebPage',
   noindex = false,
   preloadImage = '',
+  extraSchemaNodes = [],
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -144,6 +146,7 @@ const jsonld = {
     website,
     organization,
     person,
+    ...extraSchemaNodes,
   ],
 };
 ---

@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ConditionPage from '../components/ConditionPage.astro';
+import '../styles/pages/condicao.css';
+
+const title = 'Alopecia Androgenética em Mogi das Cruzes | Cure Clínica';
+const description =
+  'Calvície masculina e feminina em Mogi das Cruzes: entenda a alopecia androgenética, os sinais e como é a avaliação com tricoscopia na Cure Clínica.';
+const url = 'https://cureclinica.com.br/alopecia-androgenetica/';
+
+const faq = [
+  {
+    q: 'Alopecia androgenética tem cura?',
+    a: 'É uma condição crônica e progressiva, ligada à genética e aos hormônios. Não falamos em cura definitiva nem em resultado garantido: o objetivo do acompanhamento é cuidar do couro cabeludo, ajudar a controlar a evolução e preservar os fios, com um plano definido após a avaliação do seu caso.',
+  },
+  {
+    q: 'Atende homens e mulheres?',
+    a: 'Sim. A alopecia androgenética acomete homens e mulheres, com padrões diferentes: nos homens, costuma aparecer nas entradas e na coroa; nas mulheres, como rarefação no topo da cabeça, com a linha frontal geralmente preservada. A avaliação é individual nos dois casos.',
+  },
+  {
+    q: 'O tratamento dói?',
+    a: 'Depende dos recursos indicados para o seu caso. A intradermoterapia feita na clínica usa o Mesoinject, sem agulhas, buscando o máximo de conforto; ainda assim, a sensibilidade varia de pessoa para pessoa. Na avaliação, explicamos como cada etapa funciona antes de você decidir.',
+  },
+  {
+    q: 'Quantas sessões são necessárias?',
+    a: 'Não existe um número igual para todo mundo. A quantidade de sessões e o intervalo entre elas dependem do estágio da condição, da resposta do couro cabeludo e da adesão aos cuidados em casa. Isso é definido no plano individual, após a avaliação — e revisto ao longo do acompanhamento.',
+  },
+  {
+    q: 'Preciso fazer exames antes de começar?',
+    a: 'Na própria avaliação da clínica são realizados três exames/testes: tricoscopia do couro cabeludo, microscopia dos fios e teste para fungos. Se houver sinais de que é preciso investigar outras causas, orientamos você sobre os próximos passos.',
+  },
+];
+
+const schemaNodes = [
+  {
+    '@type': 'MedicalCondition',
+    '@id': `${url}#condicao`,
+    name: 'Alopecia androgenética',
+    alternateName: 'Calvície masculina e feminina',
+    description,
+    associatedAnatomy: { '@type': 'AnatomicalStructure', name: 'Couro cabeludo' },
+    possibleTreatment: [
+      { '@type': 'MedicalTherapy', name: 'Intradermoterapia capilar sem agulhas (Mesoinject)' },
+      { '@type': 'MedicalTherapy', name: 'PRP capilar (plasma rico em plaquetas)' },
+      { '@type': 'MedicalTherapy', name: 'Fotobiomodulação (laser/LED de baixa potência)' },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  pageName="Alopecia Androgenética"
+  schemaType="MedicalWebPage"
+  pageId={401}
+  isHome={false}
+  extraSchemaNodes={schemaNodes}
+>
+  <SiteHeader />
+  <main id="content" class="site-main page type-page status-publish hentry">
+    <ConditionPage
+      eyebrow="Tricologia em Mogi das Cruzes"
+      h1="Alopecia androgenética: tratamento da calvície em Mogi das Cruzes"
+      intro={[
+        'A alopecia androgenética — a calvície masculina e feminina — é a causa mais comum de perda de densidade dos fios. Ela evolui aos poucos: os fios vão nascendo cada vez mais finos e curtos, até o couro cabeludo começar a aparecer.',
+        'Na Cure Clínica, o cuidado começa por uma avaliação completa do couro cabeludo, para entender o estágio do seu caso e definir um plano individual, sem promessas milagrosas.',
+      ]}
+      image="/uploads/alopecia-androgenetica-1.webp"
+      imageAlt="Avaliação de alopecia androgenética na Cure Clínica, em Mogi das Cruzes"
+      sections={[
+        {
+          title: 'O que é a alopecia androgenética',
+          paragraphs: [
+            'É uma forma de queda de cabelo diretamente relacionada à genética e à ação dos hormônios androgênicos sobre os folículos. Em quem tem predisposição, a cada ciclo os fios crescem menos e progressivamente mais finos — processo chamado de miniaturização. Com o tempo, a densidade diminui e o couro cabeludo fica mais visível.',
+            'O processo pode começar ainda na adolescência, com o estímulo hormonal, e se tornar aparente anos depois, quando parte do volume já foi perdida. Por isso, perceber os primeiros sinais e avaliar cedo faz diferença no acompanhamento.',
+          ],
+        },
+        {
+          title: 'Sinais mais comuns',
+          list: [
+            'Nos homens: entradas nas laterais da testa e rarefação na coroa, que podem avançar e se encontrar;',
+            'Nas mulheres: rarefação difusa no topo da cabeça, com a linha frontal geralmente preservada e a risca do cabelo mais larga;',
+            'Fios cada vez mais finos, curtos e sem volume nas áreas afetadas;',
+            'Couro cabeludo mais visível sob luz forte ou com o cabelo molhado;',
+            'Perda de densidade percebida em fotos, mesmo sem queda intensa no banho ou na escova.',
+          ],
+          paragraphs: [
+            'Nem toda queda é alopecia androgenética: outras condições, como o eflúvio telógeno, podem acontecer ao mesmo tempo e piorar a aparência dos fios. É a avaliação que diferencia cada caso.',
+          ],
+        },
+        {
+          title: 'Como é o cuidado na Cure Clínica',
+          paragraphs: [
+            'O plano é definido após a avaliação, conforme o estágio da condição e as características do seu couro cabeludo. Entre os recursos que podem compor o acompanhamento na clínica estão:',
+          ],
+          list: [
+            'Intradermoterapia sem agulhas com Mesoinject: aplicação precisa e controlada de ativos no couro cabeludo por eletroporação, buscando conforto durante o procedimento;',
+            'PRP capilar (plasma rico em plaquetas): procedimento que utiliza componentes do próprio sangue, concentrando plaquetas com fatores de crescimento; vem sendo estudado como opção complementar na alopecia androgenética;',
+            'Fotobiomodulação com laser/LED de baixa potência, como parte do cuidado com o couro cabeludo;',
+            'Orientações de cuidados em casa, com produtos selecionados para o seu protocolo.',
+          ],
+        },
+        {
+          title: 'O que esperar do acompanhamento',
+          paragraphs: [
+            'A alopecia androgenética é uma condição crônica: o acompanhamento busca ajudar a controlar a evolução, cuidar da saúde do couro cabeludo e preservar os fios. Os resultados variam conforme cada caso, o estágio em que o cuidado começa e a adesão ao plano — por isso não trabalhamos com garantia de resultado.',
+            'As fotos feitas na avaliação, sem mostrar o rosto, ajudam a comparar a evolução ao longo do tempo e a ajustar o plano quando necessário.',
+          ],
+        },
+      ]}
+      faq={faq}
+      related={[
+        {
+          href: '/efluvio-telogeno/',
+          label: 'Eflúvio telógeno',
+          text: 'Queda intensa e difusa, percebida no banho e na escova. Entenda as causas e a avaliação.',
+        },
+        {
+          href: '/queda-de-cabelo/',
+          label: 'Queda de cabelo',
+          text: 'Como funciona o tratamento individualizado para queda de cabelo e calvície na Cure.',
+        },
+        {
+          href: '/tratamentos/',
+          label: 'Todos os tratamentos',
+          text: 'PRP, intradermoterapia, pré e pós-transplante, barba e sobrancelhas e mais.',
+        },
+      ]}
+      whatsappText="Olá, gostaria de saber mais sobre o tratamento para alopecia androgenética (calvície)"
+    />
+  </main>
+  <SiteFooter />
+</Layout>

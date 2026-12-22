@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ConditionPage from '../components/ConditionPage.astro';
+import '../styles/pages/condicao.css';
+
+const title = 'Eflúvio Telógeno em Mogi das Cruzes | Cure Clínica';
+const description =
+  'Queda de cabelo intensa e difusa em Mogi das Cruzes: o que é o eflúvio telógeno, causas comuns e como é a avaliação com tricoscopia na Cure Clínica.';
+const url = 'https://cureclinica.com.br/efluvio-telogeno/';
+
+const faq = [
+  {
+    q: 'O eflúvio telógeno passa sozinho?',
+    a: 'Em muitos casos, ao se retirar ou resolver a causa, a queda tende a se resolver com o tempo. Mas nem sempre é simples identificar o gatilho, e a queda pode se prolongar e comprometer o volume e o comprimento dos fios. A avaliação ajuda a entender o seu caso e a cuidar do couro cabeludo enquanto os fios se recuperam.',
+  },
+  {
+    q: 'Atende homens e mulheres?',
+    a: 'Sim. O eflúvio telógeno pode acometer homens e mulheres, inclusive no pós-parto. A avaliação é individual e considera o histórico de cada pessoa.',
+  },
+  {
+    q: 'O tratamento dói?',
+    a: 'Depende dos recursos indicados para o seu caso. A intradermoterapia feita na clínica usa o Mesoinject, sem agulhas, buscando o máximo de conforto; ainda assim, a sensibilidade varia de pessoa para pessoa. Na avaliação, explicamos como cada etapa funciona antes de você decidir.',
+  },
+  {
+    q: 'Quantas sessões são necessárias?',
+    a: 'Não existe um número igual para todo mundo. A quantidade de sessões e o intervalo entre elas dependem da causa identificada, da intensidade da queda e da resposta do couro cabeludo. Isso é definido no plano individual, após a avaliação — e revisto ao longo do acompanhamento.',
+  },
+  {
+    q: 'Preciso fazer exames antes de começar?',
+    a: 'Na própria avaliação da clínica são realizados três exames/testes: tricoscopia do couro cabeludo, microscopia dos fios e teste para fungos. Como o eflúvio pode estar ligado a causas do corpo todo, se houver sinais de que é preciso investigar mais, orientamos você sobre os próximos passos.',
+  },
+];
+
+const schemaNodes = [
+  {
+    '@type': 'MedicalCondition',
+    '@id': `${url}#condicao`,
+    name: 'Eflúvio telógeno',
+    alternateName: 'Queda de cabelo difusa',
+    description,
+    associatedAnatomy: { '@type': 'AnatomicalStructure', name: 'Couro cabeludo' },
+    possibleTreatment: [
+      { '@type': 'MedicalTherapy', name: 'Intradermoterapia capilar sem agulhas (Mesoinject)' },
+      { '@type': 'MedicalTherapy', name: 'Fotobiomodulação (laser/LED de baixa potência)' },
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  pageName="Eflúvio Telógeno"
+  schemaType="MedicalWebPage"
+  pageId={402}
+  isHome={false}
+  extraSchemaNodes={schemaNodes}
+>
+  <SiteHeader />
+  <main id="content" class="site-main page type-page status-publish hentry">
+    <ConditionPage
+      eyebrow="Tricologia em Mogi das Cruzes"
+      h1="Eflúvio telógeno: tratamento da queda difusa em Mogi das Cruzes"
+      intro={[
+        'O eflúvio telógeno é aquela queda intensa e difusa, percebida no banho, na escova e no travesseiro: muitos fios se soltam de uma vez, em toda a cabeça, e o volume diminui.',
+        'Na Cure Clínica, o cuidado começa por uma avaliação completa do couro cabeludo e do seu histórico, para entender o que pode ter desencadeado a queda e definir um plano individual, sem promessas milagrosas.',
+      ]}
+      image="/uploads/efluvio-telogeno-768x1024.webp"
+      imageAlt="Avaliação de eflúvio telógeno na Cure Clínica, em Mogi das Cruzes"
+      sections={[
+        {
+          title: 'O que é o eflúvio telógeno',
+          paragraphs: [
+            'É caracterizado por uma queda diária em excesso, facilmente percebida durante o banho e ao pentear os fios. Em geral, a causa está ligada a um evento que aconteceu aproximadamente três meses antes do início da queda: muitos fios entram ao mesmo tempo na fase de repouso do ciclo capilar e se soltam ao final desse período.',
+            'Geralmente, ao se retirar a causa, a queda se resolve com o tempo. Mas, se a pessoa não percebe logo ou se o gatilho persiste, o quadro pode se prolongar e comprometer a aparência dos fios: o cabelo fica com mais volume na base e pouco volume no comprimento.',
+          ],
+        },
+        {
+          title: 'Causas comuns',
+          paragraphs: ['Entre os gatilhos mais frequentes estão:'],
+          list: [
+            'Pós-parto;',
+            'Febre e doenças infecciosas, como gripe, sinusite e pneumonia;',
+            'Dietas restritivas e perda de peso rápida;',
+            'Doenças metabólicas;',
+            'Cirurgias, principalmente a bariátrica;',
+            'Períodos de estresse intenso — até mesmo a organização de uma festa de casamento pode ser o motivo.',
+          ],
+        },
+        {
+          title: 'Sinais de que vale avaliar',
+          list: [
+            'Queda visivelmente maior que o habitual por várias semanas;',
+            'Perda de volume, com o cabelo mais ralo nas pontas;',
+            'Fios se soltando com facilidade ao passar a mão ou pentear;',
+            'Queda que não melhora mesmo depois que o evento desencadeante passou;',
+            'Associação com coceira, descamação ou oleosidade no couro cabeludo.',
+          ],
+          paragraphs: [
+            'O eflúvio telógeno também pode acontecer junto com outras condições, como a alopecia androgenética, e piorar a aparência dos fios. É a avaliação que diferencia cada caso — este texto não substitui essa avaliação.',
+          ],
+        },
+        {
+          title: 'Como é o cuidado na Cure Clínica',
+          paragraphs: [
+            'O plano é definido após a avaliação, conforme a causa provável, a intensidade da queda e as características do seu couro cabeludo. Entre os recursos que podem compor o acompanhamento na clínica estão:',
+          ],
+          list: [
+            'Sessões para cuidar do couro cabeludo, desinflamar e estimular o crescimento de fios fortes e saudáveis;',
+            'Intradermoterapia sem agulhas com Mesoinject: aplicação precisa e controlada de ativos no couro cabeludo por eletroporação, buscando conforto durante o procedimento;',
+            'Fotobiomodulação com laser/LED de baixa potência, como parte do cuidado com o couro cabeludo;',
+            'Orientações de cuidados em casa, com produtos selecionados para o seu protocolo.',
+          ],
+        },
+        {
+          title: 'O que esperar do acompanhamento',
+          paragraphs: [
+            'A recuperação dos fios leva tempo, porque o ciclo do cabelo é lento: mesmo com a causa resolvida, o volume volta aos poucos, conforme os novos fios crescem. Os resultados variam conforme cada caso e a adesão ao plano — por isso não trabalhamos com garantia de resultado.',
+            'As fotos feitas na avaliação, sem mostrar o rosto, ajudam a comparar a evolução ao longo do tempo e a ajustar o plano quando necessário.',
+          ],
+        },
+      ]}
+      faq={faq}
+      related={[
+        {
+          href: '/alopecia-androgenetica/',
+          label: 'Alopecia androgenética',
+          text: 'Calvície masculina e feminina: fios cada vez mais finos e perda de densidade.',
+        },
+        {
+          href: '/queda-de-cabelo/',
+          label: 'Queda de cabelo',
+          text: 'Como funciona o tratamento individualizado para queda de cabelo e calvície na Cure.',
+        },
+        {
+          href: '/tratamentos/',
+          label: 'Todos os tratamentos',
+          text: 'PRP, intradermoterapia, pré e pós-transplante, barba e sobrancelhas e mais.',
+        },
+      ]}
+      whatsappText="Olá, gostaria de saber mais sobre o tratamento para eflúvio telógeno (queda difusa)"
+    />
+  </main>
+  <SiteFooter />
+</Layout>

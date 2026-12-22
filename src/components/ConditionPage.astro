@@ -1,0 +1,136 @@
+---
+// Template reutilizável de página de condição (PR 4a).
+// Conteúdo vem da página; blocos fixos: avaliação, confiança, CTA e relacionados.
+interface Section {
+  title: string;
+  paragraphs?: string[];
+  list?: string[];
+}
+interface Faq {
+  q: string;
+  a: string;
+}
+interface Related {
+  href: string;
+  label: string;
+  text: string;
+}
+interface Props {
+  eyebrow: string;
+  h1: string;
+  intro: string[];
+  image: string;
+  imageAlt: string;
+  sections: Section[];
+  faq: Faq[];
+  related: Related[];
+  whatsappText: string;
+}
+const { eyebrow, h1, intro, image, imageAlt, sections, faq, related, whatsappText } = Astro.props;
+const wa = `https://wa.me/5511943352498?text=${encodeURIComponent(whatsappText)}`;
+const maps =
+  'https://www.google.com/maps/place/R.+Bar%C3%A3o+de+Jaceguai,+1708+-+Sala+44+-+Centro,+Mogi+das+Cruzes+-+SP,+08710-160/data=!4m2!3m1!1s0x94cdd839ca29e681:0x7868f2fca69c1c35?sa=X&ved=1t:242&ictx=111';
+---
+
+<article class="pr4-condition">
+  <header class="pr4-hero">
+    <div class="pr4-wrap pr4-hero-grid">
+      <div>
+        <p class="pr4-eyebrow">{eyebrow}</p>
+        <h1>{h1}</h1>
+        {intro.map((p) => <p class="pr4-intro">{p}</p>)}
+        <p class="pr4-cta-row">
+          <a class="pr4-btn" href={wa} target="_blank" rel="noopener">Marcar Avaliação pelo WhatsApp</a>
+          <a class="pr4-btn pr4-btn--ghost" href="/tratamentos/">Ver todos os tratamentos</a>
+        </p>
+        <p class="pr4-rating">
+          <span aria-hidden="true">★★★★★</span>
+          <a href={maps} target="_blank" rel="noopener">5,0 no Google — 69 avaliações</a>
+        </p>
+      </div>
+      <img class="pr4-hero-img" src={image} alt={imageAlt} width="768" height="1024" loading="eager" />
+    </div>
+  </header>
+
+  <div class="pr4-wrap pr4-body">
+    {
+      sections.map((s) => (
+        <section class="pr4-section">
+          <h2>{s.title}</h2>
+          {s.paragraphs?.map((p) => <p>{p}</p>)}
+          {s.list && (
+            <ul>
+              {s.list.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+
+    <section class="pr4-section pr4-eval">
+      <h2>Como é a avaliação na Cure Clínica</h2>
+      <p>
+        Antes de qualquer plano, a avaliação busca entender o que está acontecendo com o seu couro cabeludo e com os
+        seus fios. Na Cure Clínica, em Mogi das Cruzes, são realizados três exames/testes:
+      </p>
+      <ul>
+        <li><strong>Tricoscopia do couro cabeludo</strong> — exame ampliado do couro cabeludo e dos folículos;</li>
+        <li><strong>Microscopia dos fios</strong> — análise da estrutura dos fios;</li>
+        <li><strong>Teste para fungos</strong> — verificação de possíveis agentes associados a alterações do couro cabeludo.</li>
+      </ul>
+      <p>
+        Também são feitas fotos do cabelo, sem que o rosto apareça, para comparar a evolução ao longo do acompanhamento.
+        É a partir dessa avaliação que o plano de cuidados é definido, de forma individual — sem promessas milagrosas e
+        sem um protocolo igual para todo mundo.
+      </p>
+    </section>
+
+    <section class="pr4-section">
+      <h2>Perguntas frequentes</h2>
+      {
+        faq.map((f) => (
+          <details class="pr4-faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </section>
+
+    <section class="pr4-trust">
+      <h2>Quem vai cuidar de você</h2>
+      <p>
+        <strong>Tania Machado</strong>, enfermeira pós-graduada em Tricologia pela Universidade Claretiano, além de
+        Estética e Fitoterapia (COREN-SP 129456). São 25 anos de atuação na área da saúde e a Cure Clínica existe desde
+        2017, no Centro de Mogi das Cruzes.
+      </p>
+      <p class="pr4-rating">
+        <span aria-hidden="true">★★★★★</span>
+        <a href={maps} target="_blank" rel="noopener">5,0 no Google — 69 avaliações de pacientes</a>
+      </p>
+      <p class="pr4-cta-row">
+        <a class="pr4-btn" href={wa} target="_blank" rel="noopener">Falar com a clínica no WhatsApp</a>
+      </p>
+      <p class="pr4-note">
+        Atendimento com hora marcada: segunda a sexta, das 9h às 19h, e sábado, das 9h às 13h. Rua Barão de Jaceguai,
+        1708, sala 44, edifício Platinum, Centro, Mogi das Cruzes/SP.
+      </p>
+    </section>
+
+    <nav class="pr4-related" aria-label="Páginas relacionadas">
+      <h2>Continue lendo</h2>
+      <div class="pr4-related-grid">
+        {
+          related.map((r) => (
+            <a class="pr4-card" href={r.href}>
+              <strong>{r.label}</strong>
+              <span>{r.text}</span>
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+  </div>
+</article>

@@ -1,0 +1,50 @@
+/* PR 4a: páginas de condição — mesmo padrão visual do site (azul #004B76) */
+.pr4-condition{color:#333;font-size:17px;line-height:1.7}
+.pr4-wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.pr4-hero{background:linear-gradient(180deg,#eef5f9 0%,#fff 100%);padding:56px 0 40px}
+.pr4-hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.pr4-eyebrow{margin:0 0 10px;text-transform:uppercase;letter-spacing:2px;font-size:13px;font-weight:700;color:var(--e-global-color-ae6ee34,#004B76)}
+.pr4-hero h1{margin:0 0 18px;font-size:42px;line-height:1.15;color:var(--e-global-color-ae6ee34,#004B76)}
+.pr4-intro{margin:0 0 14px;font-size:18px}
+.pr4-hero-img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:20px;box-shadow:0 12px 32px rgba(0,75,118,.18)}
+.pr4-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}
+.pr4-btn{display:inline-block;background:var(--e-global-color-ae6ee34,#004B76);color:#fff;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:6px}
+.pr4-btn:hover{background:#003a5c;color:#fff}
+.pr4-btn--ghost{background:transparent;color:var(--e-global-color-ae6ee34,#004B76);border:2px solid var(--e-global-color-ae6ee34,#004B76);padding:10px 22px}
+.pr4-btn--ghost:hover{background:var(--e-global-color-ae6ee34,#004B76);color:#fff}
+.pr4-rating{margin:8px 0 0;font-size:16px}
+.pr4-rating span{color:#f5a623;letter-spacing:3px;margin-right:8px}
+.pr4-rating a{color:var(--e-global-color-ae6ee34,#004B76);font-weight:600}
+.pr4-body{padding-top:16px;padding-bottom:64px}
+.pr4-section{max-width:820px;margin:40px 0}
+.pr4-section h2,.pr4-trust h2,.pr4-related h2{font-size:30px;line-height:1.25;color:var(--e-global-color-ae6ee34,#004B76);margin:0 0 16px}
+.pr4-section p{margin:0 0 14px}
+.pr4-section ul{margin:0 0 14px;padding-left:22px}
+.pr4-section li{margin-bottom:8px}
+.pr4-eval{background:#eef5f9;border-radius:16px;padding:32px;max-width:820px}
+.pr4-faq{border:1px solid #d7e5ee;border-radius:10px;padding:16px 20px;margin-bottom:12px;background:#fff}
+.pr4-faq summary{cursor:pointer;font-weight:600;color:var(--e-global-color-ae6ee34,#004B76)}
+.pr4-faq p{margin:12px 0 4px}
+.pr4-trust{max-width:820px;margin:48px 0;background:#004B76;color:#fff;border-radius:16px;padding:36px}
+.pr4-trust h2{color:#fff}
+.pr4-trust .pr4-rating a{color:#fff}
+.pr4-trust .pr4-btn{background:#fff;color:#004B76}
+.pr4-trust .pr4-btn:hover{background:#eef5f9;color:#003a5c}
+.pr4-note{font-size:15px;opacity:.9}
+.pr4-related{margin:48px 0 0}
+.pr4-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pr4-card{display:block;border:1px solid #d7e5ee;border-radius:12px;padding:20px;text-decoration:none;color:#333;background:#fff}
+.pr4-card:hover{border-color:#004B76}
+.pr4-card strong{display:block;color:var(--e-global-color-ae6ee34,#004B76);font-size:18px;margin-bottom:6px}
+.pr4-card span{font-size:15px;line-height:1.55}
+@media (max-width:900px){
+  .pr4-hero-grid{grid-template-columns:1fr}
+  .pr4-hero h1{font-size:32px}
+  .pr4-related-grid{grid-template-columns:1fr}
+  .pr4-eval,.pr4-trust{padding:24px 20px}
+}
+/* PR 4a: hub de condições em /tratamentos/ e /queda-de-cabelo/ */
+.pr4-hub{max-width:1140px;margin:48px auto;padding:0 20px}
+.pr4-hub h2{font-size:30px;color:var(--e-global-color-ae6ee34,#004B76);margin:0 0 18px}
+.pr4-hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:767px){.pr4-hub-grid{grid-template-columns:1fr}}
