@@ -69,28 +69,58 @@ const person = {
   '@type': 'Person',
   '@id': `${origin}/#tania-machado`,
   name: 'Tania Machado',
-  jobTitle: 'Tricologista',
+  jobTitle: 'Enfermeira tricologista',
+  description:
+    'Enfermeira pós-graduada em Tricologia pela Universidade Claretiano, além de Estética e Fitoterapia. COREN-SP 129456. 25 anos de atuação na área da saúde e fundadora da Cure Clínica, criada em 2017.',
   image: ogImage,
   worksFor: { '@id': `${origin}/#organization` },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade Claretiano' },
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'license',
+      name: 'COREN-SP 129456',
+      recognizedBy: { '@type': 'Organization', name: 'Conselho Regional de Enfermagem de São Paulo (COREN-SP)' },
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'degree',
+      educationalLevel: 'Pós-graduação',
+      name: 'Pós-graduação em Tricologia',
+      recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Universidade Claretiano' },
+    },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', educationalLevel: 'Pós-graduação', name: 'Pós-graduação em Estética' },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', educationalLevel: 'Pós-graduação', name: 'Pós-graduação em Fitoterapia' },
+  ],
 };
 const organization = {
   ...pick('Organization'),
   founder: { '@id': `${origin}/#tania-machado` },
   '@type': ['MedicalClinic', 'Organization'],
+  name: 'Cure Clínica',
+  legalName: 'Cure Saúde, Beleza Estética, Comércio, Ensino e Serviços Ltda',
+  taxID: '29.085.051/0001-45',
+  foundingDate: '2017',
   telephone: '+55 11 94335-2498',
   email: 'cureclinicamogi@gmail.com',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Rua Barão de Jaceguai, 1708, sala 44, edifício Platinum',
+    streetAddress: 'Rua Barão de Jaceguai, 1708, sala 44, edifício Platinum, Centro',
     addressLocality: 'Mogi das Cruzes',
     addressRegion: 'SP',
+    postalCode: '08710-160',
     addressCountry: 'BR',
   },
+  hasMap: 'https://www.google.com/maps/place/R.+Bar%C3%A3o+de+Jaceguai,+1708+-+Sala+44+-+Centro,+Mogi+das+Cruzes+-+SP,+08710-160/data=!4m2!3m1!1s0x94cdd839ca29e681:0x7868f2fca69c1c35?sa=X&ved=1t:242&ictx=111',
   areaServed: { '@type': 'City', name: 'Mogi das Cruzes' },
   openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '20:00' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '14:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '19:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '13:00' },
   ],
+  paymentAccepted: 'Cartão de crédito, cartão de débito, Pix e dinheiro',
+  currenciesAccepted: 'BRL',
+  // Nota do Perfil da Empresa no Google, exibida também no rodapé e na home.
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: '69', bestRating: '5' },
   sameAs: ['https://www.instagram.com/cureclinica/'],
 };
 const jsonld = {
